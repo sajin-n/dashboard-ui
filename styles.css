@@ -1,0 +1,186 @@
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  height: 100%;
+  width: 16rem;
+  background: white;
+  padding: 1.5rem;
+  border-radius: 0 1.5rem 1.5rem 0;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease;
+  z-index: 40;
+}
+
+/* Open state for mobile sidebar */
+.sidebar.open {
+  transform: translateX(0);
+}
+
+@media (min-width: 1024px) {
+  .sidebar {
+    position: static;
+    transform: translateX(0);
+  }
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 30;
+}
+
+/* Utility: hidden (in case Tailwind isn't present) */
+.hidden {
+  display: none !important;
+}
+
+/* Navigation */
+.nav-item {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #6b7280;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+
+.nav-item:hover {
+  background: #f3f4f6;
+  color: #000;
+}
+
+.nav-active {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fce7f3;
+  color: #db2777;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+/* Cards */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;               
+  box-shadow: 
+    0 1px 2px rgba(0,0,0,0.04),
+    0 8px 16px rgba(0,0,0,0.06);
+  transition: 
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 4px 6px rgba(0,0,0,0.06),
+    0 14px 28px rgba(0,0,0,0.12);
+}
+
+
+.card-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+
+.card-sub {
+  font-size: 13px;
+  color: #9ca3af;
+  margin-bottom: 16px;
+}
+
+
+/* Inputs */
+.search-input {
+  width: 18rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  background: white;
+  border: 1px solid #e5e7eb;
+  transition: all 0.2s;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #ec4899;
+  box-shadow: 0 0 0 2px rgba(236,72,153,0.3);
+}
+
+/* Avatar */
+.avatar {
+  width: 2rem;
+  height: 2rem;
+  background: #d1d5db;
+  border-radius: 9999px;
+}
+
+/* Dark Mode Base */
+body.dark {
+  background: #0f172a;
+  color: #e5e7eb;
+}
+
+/* Sidebar */
+body.dark .sidebar {
+  background: #020617;
+}
+
+/* Cards */
+body.dark .card {
+  background: #020617;
+  color: #e5e7eb;
+}
+
+/* Inputs */
+body.dark .search-input {
+  background: #020617;
+  border-color: #334155;
+  color: #e5e7eb;
+}
+
+/* Navigation */
+body.dark .nav-item {
+  color: #94a3b8;
+}
+
+body.dark .nav-item:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+body.dark .nav-active {
+  background: #1e293b;
+  color: #f472b6;
+}
+
+/* Buttons */
+.theme-btn {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  transition: background 0.2s;
+}
+
+.theme-btn:hover {
+  background: rgba(0,0,0,0.05);
+}
+
+body.dark .theme-btn:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+/* Charts */
+.chart-container {
+  position: relative;
+  height: 240px; /* default height */
+}
+
+.chart-sm {
+  height: 220px;
+}
